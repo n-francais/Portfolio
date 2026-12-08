@@ -60,7 +60,7 @@ export function createOcean({ pond, sea, getAvoidRect, gauge, theme = "dark", fe
   // Pendant le changement de thème, tout le monde nage vers la lumière (-1) ou plonge dans les profondeurs (1).
   let rush = null;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const isUI = (el) => !!el.closest?.("button,a,summary,.view--sheet,.dock,.goal,.home-inner,.brand,.food");
+  const isUI = (el) => !!el.closest?.("button,a,summary,.view--sheet,.dock,.goal,.home-inner,.brand,.food,.modal");
 
   /* ---------- Le bassin : poissons dessinés et animés en canvas ----------
      Chaque poisson a une colonne vertébrale articulée qui suit la tête, une onde de nage qui

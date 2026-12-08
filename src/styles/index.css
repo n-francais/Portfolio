@@ -9,6 +9,7 @@
   --glass-strong:rgba(255,255,255,.13);
   --koi:#ff6a3d;
   --gold:#f2c14e;
+  --modal-bg:#111a5c;
   --glass-hover:rgba(255,255,255,.2);
   --line-strong:rgba(255,255,255,.34);
   --panel-shadow:0 30px 80px rgba(3,0,60,.45),inset 0 1px 0 rgba(255,255,255,.18);
@@ -368,6 +369,40 @@ details.comp[open] summary::after{transform:rotate(45deg)}
 }
 @media (prefers-reduced-motion: reduce){.food,.play{display:none}}
 
+/* ---------- Carte cliquable et fenêtre de détails d'un projet ---------- */
+.card.clickable{position:relative;cursor:pointer}
+.card-open{
+  margin-top:.9rem;padding:0;border:0;background:none;cursor:pointer;font-weight:600;color:var(--koi)
+}
+.card-open::after{content:"";position:absolute;inset:0;border-radius:22px}
+.card-open:focus-visible{outline:none}
+.card-open:focus-visible::after{outline:3px solid var(--gold);outline-offset:3px}
+
+.modal{
+  position:fixed;z-index:9;inset:0;display:flex;overflow-y:auto;padding:1.25rem;
+  background:rgba(2,6,30,.55);animation:modal-in .25s ease both
+}
+html[data-theme="light"] .modal{background:rgba(20,80,120,.35)}
+.modal-card{
+  position:relative;width:min(40rem,100%);margin:auto;padding:clamp(1.4rem,4vw,2.2rem);border-radius:var(--radius);
+  color:var(--ink);background:var(--modal-bg);border:1px solid var(--line);box-shadow:var(--panel-shadow)
+}
+.modal-card h2{margin:.2rem 2.5rem 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.1}
+.modal-card h3{margin:1.4rem 0 .4rem;font-size:1.05rem}
+.modal-card ul:not(.chips){margin:0;padding-left:1.1rem;color:var(--soft)}
+.modal-card li{margin:.2rem 0}
+.modal-card .chips{margin-top:1.4rem}
+.modal-card .meta b{color:var(--gold)}
+.modal-lead{margin:.8rem 0 0;color:var(--soft);font-size:1.05rem}
+.modal-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;width:2.75rem;height:2.75rem;border-radius:50%;cursor:pointer;
+  border:1px solid var(--line);background:var(--glass-strong);color:var(--ink);font-size:1rem
+}
+@media (hover:hover){.modal-close:hover{background:var(--glass-hover)}}
+@keyframes modal-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.modal{animation:none}}
+
 /* ---------- Jeu « Le repas équitable » ---------- */
 .play{
   position:fixed;z-index:5;left:50%;bottom:max(1.4rem,env(safe-area-inset-bottom));transform:translateX(-50%);
@@ -471,6 +506,7 @@ html[data-theme="light"]{
   --line-strong:rgba(5,44,74,.34);
   --koi:#d4440f;
   --gold:#a86400;
+  --modal-bg:#eefaff;
   --panel-shadow:0 24px 60px rgba(10,80,130,.28),inset 0 1px 0 rgba(255,255,255,.75);
   --dock-bg:rgba(255,255,255,.46);
   --dock-shadow:0 14px 40px rgba(10,80,130,.3),inset 0 1px 0 rgba(255,255,255,.85);

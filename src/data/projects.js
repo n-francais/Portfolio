@@ -13,6 +13,47 @@ const projects = [
     featured: true,
   },
   {
+    org: "Projet personnel",
+    meta: ["Jeu web", "Décembre 2026"],
+    title: "Session 7, un jeu d'horreur dans un terminal",
+    context:
+      "Un court jeu d'horreur textuel jouable dans le navigateur : 6 à 10 minutes et deux fins différentes.",
+    bullets: [],
+    tags: ["HTML", "CSS", "JavaScript", "Web Audio"],
+    featured: false,
+    // Une fiche avec `details` est cliquable et ouvre une fenêtre avec ces informations.
+    details: {
+      sections: [
+        {
+          title: "Le jeu",
+          items: [
+            "Le joueur tape des commandes dans un terminal à phosphore vert.",
+            "Il lit les journaux de six disparus et cherche les trois mots qui ferment la session.",
+            "Pendant ce temps, une jauge de synchronisation monte.",
+          ],
+        },
+        {
+          title: "Ce qui le rend troublant",
+          items: [
+            "Le terminal réagit à ce que le navigateur sait du joueur : heure, ville d'après le fuseau, appareil, écran, batterie, langues, vitesse de frappe, onglets.",
+            "Aucune donnée ne quitte l'appareil, et l'écran de fin révèle tout ce qui a été lu.",
+          ],
+        },
+        {
+          title: "Technique",
+          items: [
+            "Un seul fichier index.html en HTML, CSS et JavaScript natifs, sans framework, backend ni build.",
+            "Sons générés avec l'API Web Audio.",
+            "localStorage uniquement pour les visites et les fins obtenues.",
+            "Site statique déployé sur Vercel.",
+          ],
+        },
+      ],
+      live: "https://session-7-red.vercel.app",
+      repo: "https://github.com/n-francais/session-7",
+    },
+  },
+  {
     org: "Legrand",
     meta: ["Stage puis CDD", "Avril – juillet 2026", "Projet mené seule"],
     title: "Application de monitoring pour XLPro4 Tableaux",
